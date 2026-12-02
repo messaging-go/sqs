@@ -16,7 +16,7 @@ jobs:
       pull-requests: write
       contents: read
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: find synced files list
         id: synced-files
         run: |
@@ -26,11 +26,11 @@ jobs:
           echo "EOF" >> $GITHUB_OUTPUT
       - name: Get changed files
         id: changed-files
-        uses: tj-actions/changed-files/@v47.0.6
+        uses: tj-actions/changed-files@9426d40962ed5378910ee2e21d5f8c6fcbf2dd96 # v47.0.6
         with:
           files: |
             ${{ steps.synced-files.outputs.list }}
-      - uses: marocchino/sticky-pull-request-comment@v3
+      - uses: marocchino/sticky-pull-request-comment@5770ad5eb8f42dd2c4f34da00c94c5381e49af88 # v3.0.5
         # Warn on any PR that modifies synced files, EXCEPT the automated sync PR
         # itself. That PR is opened by sync.yaml from the `automated_sync` head
         # branch (see its `target-branch` input) and is the one place these files
@@ -77,7 +77,7 @@ jobs:
             This check will clear automatically once the listed files are reverted.
             Thanks for keeping the integrations consistent. :pray:
       - if: ${{ steps.changed-files.outputs.modified_files_count == 0 || github.head_ref == 'automated_sync' }}
-        uses: marocchino/sticky-pull-request-comment@v3
+        uses: marocchino/sticky-pull-request-comment@5770ad5eb8f42dd2c4f34da00c94c5381e49af88 # v3.0.5
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:

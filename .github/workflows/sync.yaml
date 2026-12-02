@@ -14,7 +14,7 @@ jobs:
     name: sync files
     runs-on: ubuntu-22.04
     steps:
-      - uses: cyberhck/action-sync-templates@v0.0.13
+      - uses: cyberhck/action-sync-templates@d3d044abe7f5f9908b971a53adda6011b0b8ac39 # v0.0.13
         with:
           token: ${{ secrets.GH_TOKEN }}
           config-path: '.github/.synced-files.json'
